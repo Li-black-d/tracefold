@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TraceFold · 轨迹简化</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="../simplify.js"></script>
+  <script defer src="demo.js"></script>
+</head>
+<body>
+  <header>
+    <h1>
+      <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true">
+        <rect width="40" height="40" rx="12" fill="currentColor"/>
+        <path d="M7 28 15 12 23 28 32 10" stroke="#effcc6" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+        <circle cx="32" cy="10" r="3.5" fill="#ff8652"/>
+      </svg>
+      TraceFold
+    </h1>
+    <span class="subtitle" data-en="Polyline simplification">轨迹简化</span>
+    <nav>
+      <button id="language" data-en="中文">English</button>
+      <a href="https://github.com/Li-black-d/tracefold">GitHub
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M6 5h9v9"/></svg>
+      </a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="map">
+      <div class="routes">
+        <button data-route="0" data-en="Valley" aria-pressed="true">河谷</button>
+        <button data-route="1" data-en="Ridge" aria-pressed="false">山脊</button>
+        <button data-route="2" data-en="Coast" aria-pressed="false">海岸</button>
+      </div>
+      <svg class="backdrop" viewBox="0 0 840 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <g id="terrain"></g>
+      </svg>
+      <svg id="plot" viewBox="0 0 840 560" role="img" aria-labelledby="map-title">
+        <title id="map-title" data-en="Original and simplified paths">原始轨迹和简化轨迹</title>
+        <g fill="none" stroke-linejoin="round" stroke-linecap="round">
+          <polyline id="original" stroke="#29685c" stroke-width="4.5" opacity=".8"/>
+          <polyline id="result" stroke="#ec501d" stroke-width="3.5"/>
+        </g>
+        <g id="nodes" fill="#fffcf5" stroke="#df4917" stroke-width="2.5"></g>
+        <g fill="#133f34" text-anchor="middle" font-size="16" font-weight="bold">
+          <g id="start"><circle r="16" stroke="white" stroke-width="2"/><text y="5.5" fill="white">A</text></g>
+          <g id="end"><circle r="16" stroke="white" stroke-width="2"/><text y="5.5" fill="white">B</text></g>
+        </g>
+      </svg>
+      <svg class="compass" viewBox="0 0 40 60" aria-hidden="true">
+        <text x="20" y="12" text-anchor="middle" font-size="13" font-weight="bold" fill="currentColor">N</text>
+        <path d="M10 49 20 19 30 49 20 42Z" stroke="currentColor" stroke-width="1.5" fill="#fff"/>
+        <path d="M10 49 20 19V42Z" fill="currentColor"/>
+      </svg>
+      <div class="legend">
+        <label><input type="checkbox" id="show-original" checked><i></i><span data-en="Original">原始轨迹</span></label>
+        <label><input type="checkbox" id="show-result" checked><i></i><span data-en="Simplified">简化轨迹</span></label>
+      </div>
+    </section>
+    <section class="controls">
+      <div class="row">
+        <h2 data-en="Point count">轨迹点数</h2>
+        <button id="reset">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3v5h5M3 8a7 7 0 1 1 .5 6"/></svg>
+          <span data-en="Reset">重置</span>
+        </button>
+      </div>
+      <div class="summary" aria-live="polite">
+        <div class="counts"><span id="before"></span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h25m-9-9 9 9-9 9"/></svg><span id="after"></span></div>
+        <div class="saving"><span data-en="Removed">减少</span> <strong id="reduction"></strong></div>
+      </div>
+      <div class="setting">
+        <div class="row">
+          <label for="tolerance" data-en="Tolerance">容差</label>
+          <output id="value" for="tolerance"></output>
+        </div>
+        <input type="range" id="tolerance" min="0" max="40" step="0.5" value="10">
+        <div class="row scale"><span data-en="More detail">保留细节</span><span data-en="Fewer points">减少点数</span></div>
+      </div>
+      <div class="setting">
+        <div class="row">
+          <label for="quality" data-en="High quality">高质量模式</label>
+          <input type="checkbox" id="quality" role="switch" aria-describedby="help">
+        </div>
+        <p id="help" data-en="Skip the radial distance filter and simplify the full path.">跳过径向距离预筛选，直接简化完整轨迹。</p>
+      </div>
+      <button id="download">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v11M6 9l4 4 4-4M3 13v4h14v-4"/></svg>
+        <span data-en="Download JSON">下载简化结果 JSON</span>
+      </button>
+    </section>
+  </main>
+  <footer>
+    <span data-en="Synthetic paths · Processed locally">模拟轨迹 · 数据仅在本地处理</span>
+    <a href="https://github.com/mourner/simplify-js">Simplify.js fork</a>
+    <a href="../LICENSE">BSD-2-Clause</a>
+  </footer>
+</body>
+</html>
