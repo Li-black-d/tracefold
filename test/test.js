@@ -38,23 +38,16 @@ var simplified = [
     {x:866.36,y:480.77}
 ];
 
-var simplify = require('../simplify'),
-    t = require('tape');
+const simplify = require('../simplify');
+const test = require('node:test');
+const assert = require('node:assert/strict');
 
-t('simplifies points correctly with the given tolerance', function (t) {
-    var result = simplify(points, 5);
-    t.same(result, simplified);
-    t.end();
+test('simplifies points correctly with the given tolerance', () => {
+    assert.deepEqual(simplify(points, 5), simplified);
 });
 
-t('just return the points if it has only one point', function(t){
-    var result = simplify([{x:1, y:2}]);
-    t.same(result, [{x:1, y:2}]);
-    t.end();
-});
-
-t('just return the points if it has no points', function(t){
-    var result = simplify([]);
-    t.same(result, []);
-    t.end();
-});
+for (const input of [[], points.slice(0, 1), points.slice(0, 2)]) {
+    test('returns the input array for length ' + input.length, () => {
+        assert.equal(simplify(input), input);
+    });
+}

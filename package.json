@@ -1,8 +1,9 @@
 {
-  "name": "simplify-js",
-  "version": "1.2.4",
-  "description": "A high-performance JavaScript 2D/3D polyline simplification library",
-  "homepage": "http://mourner.github.com/simplify-js/",
+  "name": "tracefold",
+  "version": "1.2.4-tracefold.1",
+  "private": true,
+  "description": "Stack-safe 2D polyline simplification. A fork of Simplify.js.",
+  "homepage": "https://github.com/Li-black-d/tracefold",
   "author": "Vladimir Agafonkin",
   "license": "BSD-2-Clause",
   "keywords": [
@@ -13,7 +14,7 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git://github.com/mourner/simplify-js.git"
+    "url": "git+https://github.com/Li-black-d/tracefold.git"
   },
   "main": "simplify.js",
   "files": [
@@ -21,18 +22,9 @@
     "simplify.js"
   ],
   "types": "index.d.ts",
-  "devDependencies": {
-    "benchmark": "^2.1.4",
-    "faucet": "0.0.1",
-    "jshint": "^2.11.0",
-    "tape": "^4.13.0"
-  },
   "scripts": {
-    "test": "jshint simplify.js test/test.js && node test/test.js | faucet"
-  },
-  "jshintConfig": {
-    "quotmark": "single",
-    "trailing": true,
-    "unused": true
+    "test": "node --test test/test.js test/regression.js",
+    "compare": "node test/compare.js",
+    "bench": "node bench/bench.js"
   }
 }
